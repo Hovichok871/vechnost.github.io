@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ритуальные услуги</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #111;
+  color: #f5f0e8;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #080808;
+  border-bottom: 1px solid #51452f;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: #d9b45e;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+nav button:hover,
+nav button.active {
+  color: #d9b45e;
+}
+
+.menu-btn {
+  display: none;
+  background: #d9b45e;
+  border: none;
+  padding: 9px 14px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 20px;
+}
+
+.phone {
+  color: #d9b45e;
+}
+
+.page {
+  display: none;
+  min-height: 65vh;
+}
+
+.page.active {
+  display: block;
+}
+
+.hero {
+  min-height: 430px;
+  padding: 100px 7%;
+  background:
+    linear-gradient(90deg, #080808 10%, #080808dd 60%, #08080855),
+    url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 5vw, 58px);
+  margin-bottom: 20px;
+}
+
+.gold {
+  color: #d9b45e;
+}
+
+.hero p {
+  max-width: 550px;
+  color: #ddd;
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.button {
+  display: inline-block;
+  background: #d9b45e;
+  color: #111;
+  border: none;
+  border-radius: 5px;
+  padding: 13px 22px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.button:hover {
+  background: #f0ce7b;
+}
+
+.section {
+  padding: 60px 6%;
+}
+
+.title {
+  text-align: center;
+  color: #d9b45e;
+  font-size: 35px;
+  margin-bottom: 35px;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.product {
+  background: #1c1b19;
+  border: 1px solid #51452f;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 22px;
+  transition: .3s;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  border-color: #d9b45e;
+}
+
+.product img {
+  width: 100%;
+  height: 210px;
+  object-fit: contain;
+  background: #292825;
+  padding: 8px;
+}
+
+.product h3 {
+  font-size: 22px;
+  margin: 15px 0;
+}
+
+.product p {
+  color: #bbb;
+  padding: 0 12px;
+  min-height: 42px;
+}
+
+.price {
+  color: #d9b45e;
+  font-size: 20px;
+  margin: 15px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.service {
+  background: #1c1b19;
+  border: 1px solid #51452f;
+  border-radius: 10px;
+  padding: 30px;
+}
+
+.service h3 {
+  color: #d9b45e;
+  margin-bottom: 12px;
+}
+
+.service p {
+  color: #bbb;
+  line-height: 1.6;
+}
+
+.contact-box {
+  max-width: 550px;
+  margin: auto;
+  background: #1c1b19;
+  padding: 30px;
+  border: 1px solid #51452f;
+  border-radius: 10px;
+}
+
+.contact-box input,
+.contact-box textarea {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 13px;
+  background: #111;
+  color: white;
+  border: 1px solid #51452f;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.contact-box h3 {
+  color: #d9b45e;
+  margin-bottom: 15px;
+}
+
+footer {
+  background: #080808;
+  color: #aaa;
+  text-align: center;
+  padding: 25px;
+  margin-top: 40px;
+}
+
+footer p + p {
+  margin-top: 7px;
+}
+
+@media(max-width: 900px) {
+  .catalog {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 650px) {
+  header {
+    flex-direction: row;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 0;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav button {
+    text-align: left;
+  }
+
+  .catalog,
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 70px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✝ Ритуальные услуги</div>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">
+    ☰
+  </button>
+
+  <nav id="navigation">
+    <button class="active" data-page="home">Главная</button>
+    <button data-page="catalog">Каталог</button>
+    <button data-page="services">Услуги</button>
+    <button data-page="contacts">Контакты</button>
+  </nav>
+
+  <div class="phone">☎ +7 (999) 123-45-67</div>
+</header>
+
+<!-- ГЛАВНАЯ -->
+
+<main>
+
+<section class="page active" id="home">
+
+  <div class="hero">
+    <h1>
+      Ритуальные услуги<br>
+      <span class="gold">с заботой о близких</span>
+    </h1>
+
+    <p>
+      Помогаем организовать достойное прощание.
+      Берём на себя организационные вопросы
+      и оказываем поддержку родственникам.
+    </p>
+
+    <button class="button" data-go="services">
+      Наши услуги
+    </button>
+  </div>
+
+  <div class="section">
+    <h2 class="title">Популярные товары</h2>
+
+    <div class="catalog">
+
+      <div class="product">
+        <img src="images/coffin-1.png" alt="Классический гроб">
+        <h3>Классический</h3>
+        <p>Сдержанный дизайн и аккуратная отделка.</p>
+        <div class="price">от 14 990 ₽</div>
+        <button class="button" data-product="Классический">
+          Подробнее
+        </button>
+      </div>
+
+      <div class="product">
+        <img src="images/coffin-2.png" alt="Деревянный гроб">
+        <h3>Деревянный</h3>
+        <p>Натуральная фактура дерева.</p>
+        <div class="price">от 17 990 ₽</div>
+        <button class="button" data-product="Деревянный">
+          Подробнее
+        </button>
+      </div>
+
+      <div class="product">
+        <img src="images/coffin-3.png" alt="Лакированный гроб">
+        <h3>Лакированный</h3>
+        <p>Глянцевая поверхность и классическая форма.</p>
+        <div class="price">от 19 990 ₽</div>
+        <button class="button" data-product="Лакированный">
+          Подробнее
+        </button>
+      </div>
+
+      <div class="product">
+        <img src="images/coffin-4.png" alt="Белый гроб">
+        <h3>Белый</h3>
+        <p>Светлое оформление и лаконичный вид.</p>
+        <div class="price">от 18 990 ₽</div>
+        <button class="button" data-product="Белый">
+          Подробнее
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- КАТАЛОГ -->
+
+<section class="page section" id="catalog">
+  <h2 class="title">Наш каталог</h2>
+
+  <div class="catalog">
+
+    <div class="product">
+      <img src="images/coffin-1.png" alt="Классический гроб">
+      <h3>Классический</h3>
+      <p>Сдержанное оформление.</p>
+      <div class="price">от 14 990 ₽</div>
+      <button class="button" data-product="Классический">Подробнее</button>
+    </div>
+
+    <div class="product">
+      <img src="images/coffin-2.png" alt="Деревянный гроб">
+      <h3>Деревянный</h3>
+      <p>Натуральное дерево.</p>
+      <div class="price">от 17 990 ₽</div>
+      <button class="button" data-product="Деревянный">Подробнее</button>
+    </div>
+
+    <div class="product">
+      <img src="images/coffin-3.png" alt="Лакированный гроб">
+      <h3>Лакированный</h3>
+      <p>Глянцевое покрытие.</p>
+      <div class="price">от 19 990 ₽</div>
+      <button class="button" data-product="Лакированный">Подробнее</button>
+    </div>
+
+    <div class="product">
+      <img src="images/coffin-4.png" alt="Белый гроб">
+      <h3>Белый</h3>
+      <p>Светлый дизайн.</p>
+      <div class="price">от 18 990 ₽</div>
+      <button class="button" data-product="Белый">Подробнее</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- УСЛУГИ -->
+
+<section class="page section" id="services">
+  <h2 class="title">Наши услуги</h2>
+
+  <div class="service-grid">
+
+    <div class="service">
+      <h3>Организация церемонии</h3>
+      <p>Помощь в планировании и организации прощания.</p>
+    </div>
+
+    <div class="service">
+      <h3>Ритуальные принадлежности</h3>
+      <p>Подбор необходимых товаров и аксессуаров.</p>
+    </div>
+
+    <div class="service">
+      <h3>Транспортные услуги</h3>
+      <p>Информация о специализированном транспорте.</p>
+    </div>
+
+    <div class="service">
+      <h3>Консультации</h3>
+      <p>Ответы на вопросы и помощь с организационными моментами.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+
+<section class="page section" id="contacts">
+  <h2 class="title">Свяжитесь с нами</h2>
+
+  <div class="contact-box">
+    <h3>Контактная информация</h3>
+
+    <p>Телефон: +7 (999) 123-45-67</p>
+    <p>Режим работы: круглосуточно (пример)</p>
+
+    <br>
+
+    <h3>Обратная связь</h3>
+
+    <form id="contactForm">
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="tel" placeholder="Ваш телефон" required>
+      <textarea rows="4" placeholder="Ваше сообщение"></textarea>
+
+      <button class="button" type="submit">
+        Отправить
+      </button>
+    </form>
+
+    <p style="color:#aaa;font-size:12px;margin-top:12px">
+      Демонстрационная форма. Данные пока не отправляются.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Ритуальные услуги</p>
+  <p>Демонстрационный сайт</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  // Переключение страниц
+  const pages = document.querySelectorAll(".page");
+  const navButtons = document.querySelectorAll("[data-page]");
+
+  function showPage(pageName) {
+    pages.forEach(function(page) {
+      page.classList.toggle("active", page.id === pageName);
+    });
+
+    navButtons.forEach(function(button) {
+      button.classList.toggle(
+        "active",
+        button.dataset.page === pageName
+      );
+    });
+
+    document.getElementById("navigation").classList.remove("open");
+    document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  navButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+      showPage(button.dataset.page);
+    });
+  });
+
+  // Кнопки перехода
+  document.querySelectorAll("[data-go]").forEach(function(button) {
+    button.addEventListener("click", function() {
+      showPage(button.dataset.go);
+    });
+  });
+
+  // Мобильное меню
+  const menuBtn = document.getElementById("menuBtn");
+  const navigation = document.getElementById("navigation");
+
+  menuBtn.addEventListener("click", function() {
+    navigation.classList.toggle("open");
+
+    const isOpen = navigation.classList.contains("open");
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  // Карточки товаров
+  document.querySelectorAll("[data-product]").forEach(function(button) {
+    button.addEventListener("click", function() {
+      const name = button.dataset.product;
+
+      alert(
+        "Вы выбрали товар: " + name +
+        "\nДля уточнения информации свяжитесь с нами."
+      );
+    });
+  });
+
+  // Форма
+  const form = document.getElementById("contactForm");
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    alert("Это демонстрационная форма. Отправка заявок пока не подключена.");
+
+    form.reset();
+  });
+
+});
+</script>
+
+</body>
+</html>
